@@ -28,7 +28,7 @@ pip install pre-commit                # Git pre-commit checks
 pre-commit install
 ```
 
-After installation, each `git commit` will run fmt, deny, typos, check, clippy, and test checks. The commit will only succeed when all checks pass.
+After installation, each `git commit` will run fmt, deny, typos, clippy, and test checks. The commit will only succeed when all checks pass.
 
 ## Local Checks
 
@@ -37,6 +37,7 @@ Before submitting changes, make sure the following commands pass:
 ```bash
 cargo fmt --all -- --check
 cargo clippy --all-targets --all-features -- -D warnings
+RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --all-features
 cargo nextest run --all-features --no-tests pass
 cargo deny check
 typos

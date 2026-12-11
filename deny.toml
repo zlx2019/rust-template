@@ -57,6 +57,9 @@ allow = [
   "Unicode-3.0",         # unicode-ident 1.0.13 and newer
   "Unicode-DFS-2016",    # unicode-ident 1.0.12 and older
   "CDLA-Permissive-2.0",
+{%- if license == "GPL-3.0-only" %}
+  "GPL-3.0-only",
+{%- endif %}
 ]
 # How closely a crate's license text must match the canonical SPDX text before
 # it is accepted. This is the cargo-deny default; lowering it invites

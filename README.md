@@ -53,9 +53,9 @@ The generator will ask for the following values:
 
 | Option | Description |
 |--------|-------------|
-| `Github username` | Used for README badges and `Cargo.toml` repository link |
+| `GitHub username` | Used for README badges and `Cargo.toml` repository link |
 | `description` | Project description written to README and `Cargo.toml` |
-| `license` | Open source license, one of `MIT`, `Apache-2.0`, or `GPL-3.0`; the matching `LICENSE` file is generated automatically |
+| `license` | Open source license, one of `MIT`, `Apache-2.0`, or `GPL-3.0-only`; the matching `LICENSE` file is generated automatically |
 | `project_type` | Choose `application` or `library`; the template keeps either `src/main.rs` or `src/lib.rs` |
 | `ask_for_async` | Whether to enable the Tokio async runtime |
 | `multi_choice` | Tokio features to enable, such as `full`, `rt-multi-thread`, `macros`, or `time` |
@@ -120,6 +120,7 @@ Before submitting changes, run the full local check set:
 ```bash
 cargo fmt --all -- --check
 cargo clippy --all-targets --all-features -- -D warnings
+RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --all-features
 cargo nextest run --all-features --no-tests pass
 cargo deny check
 typos
@@ -154,6 +155,7 @@ cargo generate --path . --name smoke-test --destination /tmp
 cd /tmp/smoke-test
 cargo fmt --all -- --check
 cargo clippy --all-targets --all-features -- -D warnings
+RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --all-features
 cargo nextest run --all-features --no-tests pass
 cargo deny check
 typos

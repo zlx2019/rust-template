@@ -70,6 +70,8 @@ For a library project:
 cargo test
 ```
 
+> **Note:** Cargo 1.100+ warns on unused dependencies (`cargo::unused_dependencies`) and CI denies build warnings by default. Before pushing your initial commit, either start using the optional crates you selected in `Cargo.toml` or remove any you do not need yet.
+
 ## Common Commands
 
 | Command | Purpose |
@@ -89,6 +91,7 @@ Before submitting changes, run the full local check set:
 ```bash
 cargo fmt --all -- --check
 cargo clippy --all-targets --all-features -- -D warnings
+RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --all-features
 cargo nextest run --all-features --no-tests pass
 cargo deny check
 typos

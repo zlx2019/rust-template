@@ -53,9 +53,9 @@ cargo generate zlx2019/rust-template --name my-app
 
 | 选项 | 说明 |
 |------|------|
-| `Github username` | 用于生成 README 徽章和 `Cargo.toml` 仓库链接 |
+| `GitHub username` | 用于生成 README 徽章和 `Cargo.toml` 仓库链接 |
 | `description` | 项目简介，会写入 README 和 `Cargo.toml` |
-| `license` | 开源许可证，支持 `MIT` / `Apache-2.0` / `GPL-3.0`，并自动生成对应 `LICENSE` 文件 |
+| `license` | 开源许可证，支持 `MIT` / `Apache-2.0` / `GPL-3.0-only`，并自动生成对应 `LICENSE` 文件 |
 | `project_type` | 选择 `application` 或 `library`，模板会保留对应的 `src/main.rs` 或 `src/lib.rs` |
 | `ask_for_async` | 是否启用 Tokio 异步运行时 |
 | `multi_choice` | 需要启用的 Tokio features，例如 `full`、`rt-multi-thread`、`macros`、`time` |
@@ -120,6 +120,7 @@ cargo test
 ```bash
 cargo fmt --all -- --check
 cargo clippy --all-targets --all-features -- -D warnings
+RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --all-features
 cargo nextest run --all-features --no-tests pass
 cargo deny check
 typos
@@ -154,6 +155,7 @@ cargo generate --path . --name smoke-test --destination /tmp
 cd /tmp/smoke-test
 cargo fmt --all -- --check
 cargo clippy --all-targets --all-features -- -D warnings
+RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --all-features
 cargo nextest run --all-features --no-tests pass
 cargo deny check
 typos
