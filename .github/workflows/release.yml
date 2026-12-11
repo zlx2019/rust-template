@@ -124,4 +124,9 @@ jobs:
           fi
       - name: Publish
         if: env.CARGO_REGISTRY_TOKEN != ''
-        run: cargo publish --locked
+        run: |
+          if [ -f Cargo.lock ]; then
+            cargo publish --locked
+          else
+            cargo publish
+          fi

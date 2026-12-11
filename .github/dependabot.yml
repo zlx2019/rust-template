@@ -1,16 +1,6 @@
 version: 2
 updates:
-  # Rust
-  - package-ecosystem: cargo
-    directory: /
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 10
-    commit-message:
-      prefix: chore
-      include: scope
-
-  # GitHub Actions
+  # GitHub Actions (template repository itself; generated projects receive .github/dependabot-template.yml)
   - package-ecosystem: github-actions
     directory: /
     schedule:

@@ -13,7 +13,7 @@ Security updates are provided only for the latest released version.
 
 If you discover a security vulnerability, please do **not** report it through a public issue, because doing so may expose the vulnerability before a fix is available.
 
-Please report it privately by email: **zero9501@outlook.com**
+Please report it privately via [GitHub Security Advisories](https://github.com/{{gh_username}}/{{project-name}}/security/advisories/new).
 
 When reporting, include as much of the following information as possible:
 

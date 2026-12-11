@@ -5,9 +5,10 @@ include = [
   "Cargo.toml",
   "deny.toml",
   "README-TEMPLATE.md",
+  "SECURITY.md",
   "licenses/LICENSE-MIT",
   "licenses/LICENSE-Apache-2.0",
-  "licenses/LICENSE-GPL-3.0",
+  "licenses/LICENSE-GPL-3.0-only",
   "src/main.rs"
 ]
 
@@ -16,12 +17,12 @@ pre = ["pre-script.rhai"]
 post = ["post-script.rhai"]
 
 [placeholders]
-# Github username
-gh_username = { type = "string", prompt = "What is your Github username?", default = "zlx2019" }
+# GitHub username
+gh_username = { type = "string", prompt = "What is your GitHub username?" }
 # Project Description
 description = { type = "string", prompt = "What is the description of this project?", default = "I haven't decided yet."}
 # Open source license
-license = { type = "string", prompt = "Please select the open-source license to use?", choices = ["MIT", "Apache-2.0", "GPL-3.0"], default = "MIT" }
+license = { type = "string", prompt = "Please select the open-source license to use?", choices = ["MIT", "Apache-2.0", "GPL-3.0-only"], default = "MIT" }
 # Application binary (main.rs) or library (lib.rs)?
 project_type = { type = "string", prompt = "Is this an application or a library?", choices = ["application", "library"], default = "application" }
 

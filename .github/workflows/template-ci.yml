@@ -2,7 +2,7 @@ name: Template CI
 
 on:
   push:
-    branches: [main, standard]
+    branches: [main]
   pull_request:
 
 concurrency:
@@ -21,20 +21,24 @@ jobs:
       matrix:
         include:
           - scenario: minimal
+            license: GPL-3.0-only
             args: >-
               -d project_type=library
               -d ask_for_async=false -d ask_for_web=false
               -d ask_common_libs=anyhow,thiserror,rand
           - scenario: async
+            license: Apache-2.0
             args: >-
               -d ask_for_async=true -d multi_choice=rt-multi-thread,macros,time
               -d ask_for_web=false
               -d ask_common_libs=uuid,serde_json,jiff,tracing,dashmap,rayon
           - scenario: web-axum
+            license: MIT
             args: >-
               -d ask_for_async=false -d ask_for_web=true -d choice=axum
               -d ask_common_libs=serde_json,reqwest
           - scenario: web-actix
+            license: MIT
             args: >-
               -d ask_for_async=true -d multi_choice=full
               -d ask_for_web=true -d choice=actix-web
@@ -54,7 +58,7 @@ jobs:
         run: >-
           cargo generate --path . --name ci-smoke --silent
           --destination ${{ runner.temp }}
-          -d gh_username=ci -d description="CI smoke test" -d license=MIT
+          -d gh_username=ci -d description="CI smoke test" -d license=${{ matrix.license }}
           ${{ matrix.args }}
       - name: cargo fmt
         working-directory: ${{ runner.temp }}/ci-smoke

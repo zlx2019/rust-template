@@ -11,7 +11,20 @@ readme = "README.md"
 license = "{{license}}"
 keywords = []
 categories = []
-exclude = [".github/", "fixtures/", ".pre-commit-config.yaml", "_typos.toml", "cliff.toml"]
+exclude = [
+  ".editorconfig",
+  ".github/",
+  ".pre-commit-config.yaml",
+  "CONTRIBUTING.md",
+  "SECURITY.md",
+  "_typos.toml",
+  "cliff.toml",
+  "clippy.toml",
+  "deny.toml",
+  "fixtures/",
+  "rust-toolchain.toml",
+  "rustfmt.toml",
+]
 
 [dependencies]
 {%- if ask_for_async -%}
