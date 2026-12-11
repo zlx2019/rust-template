@@ -4,7 +4,7 @@
 
 [![Template CI](https://github.com/zlx2019/rust-template/actions/workflows/template-ci.yml/badge.svg)](https://github.com/zlx2019/rust-template/actions/workflows/template-ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Rust](https://img.shields.io/badge/rust-1.96.0%2B-orange.svg)](https://www.rust-lang.org)
+[![Rust](https://img.shields.io/badge/rust-1.100.1%2B-orange.svg)](https://www.rust-lang.org)
 
 一个面向开源项目的 Rust 项目模板，用于通过 [cargo-generate](https://github.com/cargo-generate/cargo-generate) 快速创建带有完整工程化配置的新项目。模板默认包含 Rust 2024、CI、Release、格式化、Lint、测试、依赖审计、拼写检查、pre-commit 和基础目录结构，适合作为 CLI、服务端应用或库项目的起点。
 
@@ -53,7 +53,7 @@ cargo generate zlx2019/rust-template --name my-app
 
 | 选项 | 说明 |
 |------|------|
-| `Github username` | 用于生成 README 徽章、`Cargo.toml` 主页和仓库链接 |
+| `Github username` | 用于生成 README 徽章和 `Cargo.toml` 仓库链接 |
 | `description` | 项目简介，会写入 README 和 `Cargo.toml` |
 | `license` | 开源许可证，支持 `MIT` / `Apache-2.0` / `GPL-3.0`，并自动生成对应 `LICENSE` 文件 |
 | `project_type` | 选择 `application` 或 `library`，模板会保留对应的 `src/main.rs` 或 `src/lib.rs` |

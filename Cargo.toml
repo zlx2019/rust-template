@@ -2,11 +2,10 @@
 name = "{{project-name}}"
 version = "0.1.0"
 edition = "2024"
-rust-version = "1.96.0"
+rust-version = "1.100.1"
 authors = ["{{authors}}"]
 description = "{{description}}"
 documentation = "https://docs.rs/{{project-name}}"
-homepage = "https://github.com/{{gh_username}}/{{project-name}}"
 repository = "https://github.com/{{gh_username}}/{{project-name}}"
 readme = "README.md"
 license = "{{license}}"
@@ -49,8 +48,8 @@ rand = "0.10"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 {%- endif %}
-{%- if ask_common_libs contains "chrono" %}
-chrono = "0.4"
+{%- if ask_common_libs contains "jiff" %}
+jiff = "1"
 {%- endif %}
 {%- if ask_common_libs contains "clap" %}
 clap = { version = "4", features = ["derive"] }
@@ -76,10 +75,9 @@ rayon = "1"
 [features]
 
 
-### Lint 规则
 [lints.rust]
-unsafe_code = "warn"      # 使用 unsafe 代码时告警
-missing_docs = "warn"     # 公共项缺少文档注释时告警
+unsafe_code = "warn"
+missing_docs = "warn"
 
 [lints.clippy]
 unwrap_used = "warn"
@@ -94,9 +92,9 @@ members = []
 
 ### Production packaging configuration
 [profile.release]
-lto = "thin"          # 链接时优化，提升运行性能
-codegen-units = 1     # 单编译单元，优化更充分（编译更慢）
-strip = true          # 剥离调试符号，减小二进制体积
+lto = "thin"
+codegen-units = 1
+strip = true
 
 ### Debug packaging configuration
 [profile.dev]

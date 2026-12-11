@@ -4,7 +4,7 @@
 
 [![Template CI](https://github.com/zlx2019/rust-template/actions/workflows/template-ci.yml/badge.svg)](https://github.com/zlx2019/rust-template/actions/workflows/template-ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Rust](https://img.shields.io/badge/rust-1.96.0%2B-orange.svg)](https://www.rust-lang.org)
+[![Rust](https://img.shields.io/badge/rust-1.100.1%2B-orange.svg)](https://www.rust-lang.org)
 
 A Rust project template for open source projects, powered by [cargo-generate](https://github.com/cargo-generate/cargo-generate). It creates a new Rust project with Rust 2024, CI, release automation, formatting, linting, tests, dependency auditing, spell checking, pre-commit hooks, and a practical starter layout for CLI tools, backend applications, and library crates.
 
@@ -53,7 +53,7 @@ The generator will ask for the following values:
 
 | Option | Description |
 |--------|-------------|
-| `Github username` | Used for README badges and `Cargo.toml` homepage/repository links |
+| `Github username` | Used for README badges and `Cargo.toml` repository link |
 | `description` | Project description written to README and `Cargo.toml` |
 | `license` | Open source license, one of `MIT`, `Apache-2.0`, or `GPL-3.0`; the matching `LICENSE` file is generated automatically |
 | `project_type` | Choose `application` or `library`; the template keeps either `src/main.rs` or `src/lib.rs` |
