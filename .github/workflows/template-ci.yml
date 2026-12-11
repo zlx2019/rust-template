@@ -29,7 +29,7 @@ jobs:
             args: >-
               -d ask_for_async=true -d multi_choice=rt-multi-thread,macros,time
               -d ask_for_web=false
-              -d ask_common_libs=uuid,serde_json,chrono,tracing,dashmap,rayon
+              -d ask_common_libs=uuid,serde_json,jiff,tracing,dashmap,rayon
           - scenario: web-axum
             args: >-
               -d ask_for_async=false -d ask_for_web=true -d choice=axum
@@ -41,7 +41,12 @@ jobs:
               -d ask_common_libs=anyhow,clap
     steps:
       - uses: actions/checkout@v7
-      - uses: actions-rust-lang/setup-rust-toolchain@v1
+      - uses: actions-rust-lang/setup-rust-toolchain@v2
+        with:
+          # Generated starter skeletons intentionally leave selected optional crates unused,
+          # which Cargo 1.100+ flags via cargo::unused_dependencies under CARGO_BUILD_WARNINGS=deny.
+          # Rust/Clippy/Doc warnings are still strictly denied below via `-D warnings`.
+          build-warnings: warn
       - uses: taiki-e/install-action@v2
         with:
           tool: cargo-generate,nextest,cargo-deny
@@ -74,4 +79,4 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: crate-ci/typos@v1.50.1
+      - uses: crate-ci/typos@v1.53.0

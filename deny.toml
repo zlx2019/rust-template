@@ -26,6 +26,11 @@ ignore = [
   # queued without limit, which can grow memory if streams are never drained.
   # Drop this entry once actix-http moves to h2 0.4.
   { id = "RUSTSEC-2026-0258", reason = "actix-http 3.x pins h2 0.3; no upstream fix available yet" },
+  # actix-web 4.x requires cookie 0.16, while the fix landed in cookie 0.18.3.
+  # Only affects Unix processes that fork() without exec() and add private
+  # cookies on the forking thread after calling rand::thread_rng().
+  # Drop this entry once actix-web moves to cookie >=0.18.3.
+  { id = "RUSTSEC-2026-0594", reason = "actix-web 4.x pins cookie 0.16; only affects fork() with private cookies" },
   {%- endif %}
 {%- endif %}
   # { id = "RUSTSEC-0000-0000", reason = "why this is acceptable here" },
